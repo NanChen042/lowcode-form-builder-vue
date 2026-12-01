@@ -11,7 +11,8 @@ import {
   Signature,
   Info,
   Smartphone,
-  Mail
+  Mail,
+  Upload
 } from '@lucide/vue';
 
 export interface ComponentMeta {
@@ -253,6 +254,23 @@ export const componentRegistry: Record<ComponentType, ComponentMeta> = {
       required: true,
       showLabel: true
     })
+  },
+  upload: {
+    type: 'upload',
+    i18n: { zh: { label: '文件上传' }, en: { label: 'File Upload' } },
+    category: 'business',
+    icon: 'Upload',
+    defaultData: () => ({
+      i18n: {
+        zh: { label: '文件上传' },
+        en: { label: 'File Upload' }
+      },
+      acceptTypes: ['pdf', 'jpg', 'jpeg', 'png'],
+      maxCount: 3,
+      maxSizeMB: 10,
+      required: true,
+      showLabel: true
+    })
   }
 };
 
@@ -268,7 +286,8 @@ export const componentIconMap: Record<string, any> = {
   Signature,
   Info,
   Smartphone,
-  Mail
+  Mail,
+  Upload
 };
 
 export function getComponentIcon(iconName: string) {

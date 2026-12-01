@@ -53,6 +53,103 @@
       </div>
     </div>
 
+    <div v-if="element.type === 'upload'" class="space-y-2.5 pt-3 border-t border-slate-100">
+      <div class="space-y-0.5">
+        <div class="flex items-center justify-between py-1">
+          <span class="text-xs font-medium text-slate-600">{{ t('prop.uploadMode') }}</span>
+          <div class="inline-flex items-center p-0.5 rounded-md bg-slate-100 border border-slate-200/80 shadow-xs select-none">
+            <div
+              role="button"
+              tabindex="0"
+              class="px-2 py-0.5 rounded text-[11px] font-medium leading-none transition-all cursor-pointer whitespace-nowrap"
+              :class="!isUploadMultiple ? 'bg-[#1677ff] text-white shadow-sm font-semibold' : 'text-slate-500 hover:text-slate-800'"
+              @click="setUploadMode('single')"
+            >
+              {{ t('prop.uploadModeSingle') }}
+            </div>
+            <div
+              role="button"
+              tabindex="0"
+              class="px-2 py-0.5 rounded text-[11px] font-medium leading-none transition-all cursor-pointer whitespace-nowrap"
+              :class="isUploadMultiple ? 'bg-[#1677ff] text-white shadow-sm font-semibold' : 'text-slate-500 hover:text-slate-800'"
+              @click="setUploadMode('multiple')"
+            >
+              {{ t('prop.uploadModeMultiple') }}
+            </div>
+          </div>
+        </div>
+
+        <CollapseTransition :key="`${element.id}-upload-multi`" :show="isUploadMultiple">
+          <div class="flex items-center justify-between py-1 pl-1">
+            <div class="flex items-center gap-1.5">
+              <CornerDownRight class="w-3.5 h-3.5 text-slate-400 shrink-0" />
+              <span class="text-xs font-medium text-slate-600">{{ t('prop.uploadMaxCount') }}</span>
+            </div>
+            <a-input-number v-model="uploadMaxCount" :min="2" :max="5" size="mini" class="!w-[86px] !rounded-[4px] !text-xs">
+              <template #suffix>
+                <span class="text-slate-400 text-[11px] select-none">{{ t('prop.uploadCountUnit') }}</span>
+              </template>
+            </a-input-number>
+          </div>
+        </CollapseTransition>
+      </div>
+
+      <div class="space-y-0.5 pt-2 border-t border-slate-50">
+        <div class="text-xs font-medium text-slate-600 mb-1">{{ t('prop.uploadAcceptTypes') }}</div>
+
+        <div
+          class="flex items-center justify-between py-1.5 px-1.5 -mx-1.5 rounded-[5px] hover:bg-slate-50 cursor-pointer transition-colors select-none"
+          @click="toggleUploadCategory('pdf')"
+        >
+          <div class="flex items-center gap-2 min-w-0">
+            <svg class="w-4 h-4 shrink-0 transition-all" :class="isUploadPdfEnabled ? '' : 'opacity-40 grayscale'" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+              <path d="M179 64h468.5l223 225.5V935c0 13.807-11.193 25-25 25H179c-13.807 0-25-11.193-25-25V89c0-13.807 11.193-25 25-25z" fill="#FF4867" />
+              <path d="M647.5 64v200.5c0 13.807 11.193 25 25 25h198L647.5 64z" fill="#FF97A9" />
+              <path d="M691.919 812c-44.4 0-84.22-76.189-105.17-125.732-35.243-14.71-74.092-28.45-111.831-37.331-33.022 21.788-89.214 54.4-132.365 54.4-26.778 0-46.064-13.461-53.14-36.914-5.411-19.29-0.832-32.613 4.995-39.83 11.377-15.543 34.825-23.453 69.929-23.453 28.443 0 64.517 4.996 104.754 14.71 25.945-18.457 52.307-39.829 75.756-62.45-10.406-49.404-21.784-129.479 7.076-166.393 14.29-17.625 36.074-23.454 62.436-15.543 28.86 8.326 39.82 25.951 43.15 39.829 12.21 48.155-43.15 113.103-80.473 151.267 8.325 33.029 19.286 67.862 32.606 99.78 53.556 23.87 117.24 59.536 124.456 98.394 2.913 13.461-1.249 25.951-12.21 36.915-9.435 7.771-19.425 12.351-29.97 12.351zM652 728c9.768 21.74 19.081 32 23.99 32 0.76 0 1.823-0.333 3.341-1.664 1.822-1.996 1.822-3.327 1.518-4.547-1.012-5.713-9.262-15.085-28.849-25.789z m-281.922-88c-15.62 0-19.913 3.774-21.22 5.535-0.373 0.566-1.493 2.264-0.373 6.666 0.933 3.774 3.547 7.799 11.636 7.799 10.143 0 24.829-5.723 41.879-15.975-12.196-2.704-22.962-4.025-31.922-4.025zM523 620.582c9.333 2.6 19.01 5.951 28 9.418-3.264-8.551-5.898-17.449-8.13-26A629.121 629.121 0 0 1 523 620.582zM588.966 433c-3.32 0-5.649 1.229-7.745 3.511-6.173 7.783-6.872 27.386-2.097 52.489 18.111-19.427 27.953-37.275 25.507-46.813-0.35-1.404-1.398-5.676-9.842-8.134-2.33-0.702-4.076-1.053-5.823-1.053z" fill="#FFFFFF" />
+            </svg>
+            <div class="flex items-baseline gap-1.5 min-w-0">
+              <span class="text-xs font-medium" :class="isUploadPdfEnabled ? 'text-slate-700' : 'text-slate-400'">{{ t('prop.uploadTypePdf') }}</span>
+              <span class="text-[11px] text-slate-400">.pdf</span>
+            </div>
+          </div>
+          <a-checkbox
+            :model-value="isUploadPdfEnabled"
+            class="pointer-events-none"
+          />
+        </div>
+
+        <div
+          class="flex items-center justify-between py-1.5 px-1.5 -mx-1.5 rounded-[5px] hover:bg-slate-50 cursor-pointer transition-colors select-none"
+          @click="toggleUploadCategory('image')"
+        >
+          <div class="flex items-center gap-2 min-w-0">
+            <svg class="w-4 h-4 shrink-0 transition-colors" :class="isUploadImageEnabled ? 'text-[#1677ff]' : 'text-slate-400'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+              <circle cx="8.5" cy="8.5" r="1.5"/>
+              <polyline points="21 15 16 10 5 21"/>
+            </svg>
+            <div class="flex items-baseline gap-1.5 min-w-0">
+              <span class="text-xs font-medium" :class="isUploadImageEnabled ? 'text-slate-700' : 'text-slate-400'">{{ t('prop.uploadTypeImage') }}</span>
+              <span class="text-[11px] text-slate-400 truncate">.jpg, .jpeg, .png</span>
+            </div>
+          </div>
+          <a-checkbox
+            :model-value="isUploadImageEnabled"
+            class="pointer-events-none"
+          />
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between py-1 border-t border-slate-50">
+        <span class="text-xs font-medium text-slate-600">{{ t('prop.uploadMaxSize') }}</span>
+        <a-input-number v-model="uploadMaxSizeMB" :min="1" :max="10" size="mini" class="!w-[86px] !rounded-[4px] !text-xs">
+          <template #suffix>
+            <span class="text-slate-400 text-[11px] select-none">MB</span>
+          </template>
+        </a-input-number>
+      </div>
+    </div>
+
     <div v-if="element.type === 'phone'" class="space-y-2.5 pt-3.5 border-t border-slate-100">
       <a-form-item :label="t('prop.defaultDialCode')" class="mb-0">
         <a-select :model-value="selectedCountryIso" class="w-full" size="small" allow-search :trigger-props="{
@@ -254,6 +351,7 @@
 
 <script setup lang="ts">
 import { ref, computed, nextTick } from 'vue';
+import { Message } from '@arco-design/web-vue';
 import type { FormElement } from '@/types/schema';
 import { store, markDirty, isBilingual, primaryLocale } from '@/core/store';
 import { t, getFieldText, setFieldText } from '@/core/i18n';
@@ -604,4 +702,60 @@ function onEnableLongTermChange(val: any) {
   }
   markDirty();
 }
+
+const UPLOAD_IMAGE_FORMATS: ('jpg' | 'jpeg' | 'png')[] = ['jpg', 'jpeg', 'png'];
+
+function getEffectiveUploadTypes(): ('pdf' | 'jpg' | 'jpeg' | 'png')[] {
+  return props.element.acceptTypes && props.element.acceptTypes.length > 0
+    ? props.element.acceptTypes
+    : ['pdf', ...UPLOAD_IMAGE_FORMATS];
+}
+
+const isUploadPdfEnabled = computed(() => getEffectiveUploadTypes().includes('pdf'));
+const isUploadImageEnabled = computed(() =>
+  UPLOAD_IMAGE_FORMATS.some(f => getEffectiveUploadTypes().includes(f))
+);
+
+function toggleUploadCategory(cat: 'pdf' | 'image') {
+  const hasPdf = isUploadPdfEnabled.value;
+  const hasImg = isUploadImageEnabled.value;
+  const nextPdf = cat === 'pdf' ? !hasPdf : hasPdf;
+  const nextImg = cat === 'image' ? !hasImg : hasImg;
+  if (!nextPdf && !nextImg) {
+    Message.warning(store.currentLocale === 'en' ? 'At least one file format must be selected' : '请至少保留一种允许的文件格式');
+    return;
+  }
+  const next: ('pdf' | 'jpg' | 'jpeg' | 'png')[] = [];
+  if (nextPdf) next.push('pdf');
+  if (nextImg) next.push(...UPLOAD_IMAGE_FORMATS);
+  props.element.acceptTypes = next;
+  markDirty();
+}
+
+const isUploadMultiple = computed(() => (props.element.maxCount ?? 3) > 1);
+
+function setUploadMode(mode: 'single' | 'multiple') {
+  if (mode === 'single') {
+    props.element.maxCount = 1;
+  } else if ((props.element.maxCount ?? 3) <= 1) {
+    props.element.maxCount = 3;
+  }
+  markDirty();
+}
+
+const uploadMaxCount = computed({
+  get: () => Math.max(2, props.element.maxCount ?? 3),
+  set: (val: number | undefined) => {
+    props.element.maxCount = Math.min(5, Math.max(2, Number(val) || 2));
+    markDirty();
+  }
+});
+
+const uploadMaxSizeMB = computed({
+  get: () => props.element.maxSizeMB ?? 10,
+  set: (val: number | undefined) => {
+    props.element.maxSizeMB = Math.min(10, Math.max(1, Number(val) || 1));
+    markDirty();
+  }
+});
 </script>

@@ -397,6 +397,7 @@ onMounted(async () => {
           store.meta.i18n[loc] = { ...store.meta.i18n[loc], title: `${title}${suffix}` };
         }
       }
+      store.meta.title = store.meta.i18n[store.currentLocale]?.title || store.meta.i18n.en?.title || store.meta.i18n.zh?.title || store.meta.title;
       let saveRes = await FormAPI.saveTemplate(buildSchema());
       if (!saveRes.success && saveRes.code == 409) {
         const suffix = newCopiedId.split('_').pop() || String(Date.now()).slice(-4);
@@ -404,6 +405,7 @@ onMounted(async () => {
           const title = store.meta.i18n[loc]?.title;
           if (title) store.meta.i18n[loc] = { ...store.meta.i18n[loc], title: `${title}_${suffix}` };
         }
+        store.meta.title = store.meta.i18n[store.currentLocale]?.title || store.meta.i18n.en?.title || store.meta.i18n.zh?.title || store.meta.title;
         saveRes = await FormAPI.saveTemplate(buildSchema());
       }
       if (saveRes.success) {

@@ -245,6 +245,7 @@ const mainFields = computed(() => {
   if (props.profileType === 'individual') {
     return [
       { label: t('profile.field.name', loc), value: 'Alexander Tan', skeletonWidth: '45%' },
+      { label: t('profile.field.formerName', loc), value: '-', skeletonWidth: '20%' },
       { label: t('profile.field.nativeName', loc), value: '陈建国', skeletonWidth: '20%' },
       { label: t('profile.field.nationality', loc), value: t('profile.val.singaporean', loc), skeletonWidth: '35%' },
       { label: t('profile.field.sgStatus', loc), value: t('profile.val.sgCitizen', loc), skeletonWidth: '45%' },

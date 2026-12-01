@@ -5,6 +5,14 @@
  */
 export const formRuntimeMultiMessages: Record<string, Record<string, string>> = {
   'zh-Hant': {
+    'upload.clickToUpload': '點擊上傳',
+    'upload.formatHint': '支援 {formats} 格式',
+    'upload.limitHint': '最多上傳{maxCount}個檔案，單個檔案不超過{maxSize} MB。',
+    'upload.limitHintSingle': '單個檔案不超過{maxSize} MB。',
+    'upload.invalidType': '僅支援 {formats} 格式的檔案',
+    'upload.exceedSize': '單個檔案大小不能超過 {maxSize}MB',
+    'upload.exceedCount': '最多只能上傳 {maxCount} 個檔案',
+    'upload.requiredError': '請至少上傳一個檔案',
     'prop.fieldLabelPlaceholder': '輸入欄位標題',
     'prop.fieldHelpPlaceholder': '提示或說明文案',
     'prop.inputPlaceholder': '請輸入內容',
@@ -97,6 +105,14 @@ export const formRuntimeMultiMessages: Record<string, Record<string, string>> = 
     'profile.val.repIdTypeVal': 'NRIC（新加坡公民）'
   },
   ms: {
+    'upload.clickToUpload': 'Ketik untuk muat naik',
+    'upload.formatHint': 'Format disokong: {formats}',
+    'upload.limitHint': 'Sehingga {maxCount} fail, maks. {maxSize} MB setiap fail.',
+    'upload.limitHintSingle': 'Maks. {maxSize} MB setiap fail.',
+    'upload.invalidType': 'Hanya fail {formats} dibenarkan',
+    'upload.exceedSize': 'Saiz fail tidak boleh melebihi {maxSize}MB',
+    'upload.exceedCount': 'Anda hanya boleh memuat naik sehingga {maxCount} fail',
+    'upload.requiredError': 'Sila muat naik sekurang-kurangnya satu fail',
     'prop.fieldLabelPlaceholder': 'Masukkan tajuk medan',
     'prop.fieldHelpPlaceholder': 'Sari kata atau penerangan',
     'prop.inputPlaceholder': 'Sila masukkan kandungan',
@@ -189,6 +205,14 @@ export const formRuntimeMultiMessages: Record<string, Record<string, string>> = 
     'profile.val.repIdTypeVal': 'NRIC (Warganegara Singapura)'
   },
   id: {
+    'upload.clickToUpload': 'Ketuk untuk mengunggah',
+    'upload.formatHint': 'Format yang didukung: {formats}',
+    'upload.limitHint': 'Hingga {maxCount} file, maks. {maxSize} MB per file.',
+    'upload.limitHintSingle': 'Maks. {maxSize} MB per file.',
+    'upload.invalidType': 'Hanya file {formats} yang diperbolehkan',
+    'upload.exceedSize': 'Ukuran file tidak boleh melebihi {maxSize}MB',
+    'upload.exceedCount': 'Anda hanya dapat mengunggah hingga {maxCount} file',
+    'upload.requiredError': 'Harap unggah minimal satu file',
     'prop.fieldLabelPlaceholder': 'Masukkan judul bidang',
     'prop.fieldHelpPlaceholder': 'Subjudul atau deskripsi',
     'prop.inputPlaceholder': 'Silakan masukkan konten',
@@ -281,6 +305,14 @@ export const formRuntimeMultiMessages: Record<string, Record<string, string>> = 
     'profile.val.repIdTypeVal': 'NRIC (Warga Negara Singapura)'
   },
   ta: {
+    'upload.clickToUpload': 'பதிவேற்ற தட்டவும்',
+    'upload.formatHint': 'ஆதரிக்கப்படும் வடிவங்கள்: {formats}',
+    'upload.limitHint': 'அதிகபட்சம் {maxCount} கோப்புகள், ஒரு கோப்புக்கு அதிகபட்சம் {maxSize} MB.',
+    'upload.limitHintSingle': 'ஒரு கோப்புக்கு அதிகபட்சம் {maxSize} MB.',
+    'upload.invalidType': '{formats} கோப்புகள் மட்டுமே அனுமதிக்கப்படும்',
+    'upload.exceedSize': 'கோப்பின் அளவு {maxSize}MB-ஐ விட அதிகமாக இருக்கக்கூடாது',
+    'upload.exceedCount': 'அதிகபட்சம் {maxCount} கோப்புகள் மட்டுமே பதிவேற்ற முடியும்',
+    'upload.requiredError': 'குறைந்தது ஒரு கோப்பையாவது பதிவேற்றவும்',
     'prop.fieldLabelPlaceholder': 'புலத்தின் தலைப்பை உள்ளிடவும்',
     'prop.fieldHelpPlaceholder': 'துணைத்தலைப்பு அல்லது விளக்கம்',
     'prop.inputPlaceholder': 'உள்ளடக்கத்தை உள்ளிடவும்',
@@ -373,6 +405,14 @@ export const formRuntimeMultiMessages: Record<string, Record<string, string>> = 
     'profile.val.repIdTypeVal': 'NRIC (சிங்கப்பூர் குடிமகன்)'
   },
   th: {
+    'upload.clickToUpload': 'แตะเพื่ออัปโหลด',
+    'upload.formatHint': 'รูปแบบที่รองรับ: {formats}',
+    'upload.limitHint': 'สูงสุด {maxCount} ไฟล์ ขนาดไม่เกิน {maxSize} MB ต่อไฟล์',
+    'upload.limitHintSingle': 'ขนาดไม่เกิน {maxSize} MB ต่อไฟล์',
+    'upload.invalidType': 'อนุญาตเฉพาะไฟล์ {formats} เท่านั้น',
+    'upload.exceedSize': 'ขนาดไฟล์ต้องไม่เกิน {maxSize}MB',
+    'upload.exceedCount': 'สามารถอัปโหลดได้สูงสุด {maxCount} ไฟล์',
+    'upload.requiredError': 'กรุณาอัปโหลดอย่างน้อยหนึ่งไฟล์',
     'prop.fieldLabelPlaceholder': 'กรอกชื่อฟิลด์',
     'prop.fieldHelpPlaceholder': 'คำบรรยายหรือคำอธิบาย',
     'prop.inputPlaceholder': 'กรุณากรอกข้อความ',
@@ -465,6 +505,14 @@ export const formRuntimeMultiMessages: Record<string, Record<string, string>> = 
     'profile.val.repIdTypeVal': 'NRIC (พลเมืองสิงคโปร์)'
   },
   vi: {
+    'upload.clickToUpload': 'Nhấn để tải lên',
+    'upload.formatHint': 'Định dạng hỗ trợ: {formats}',
+    'upload.limitHint': 'Tối đa {maxCount} tệp, tối đa {maxSize} MB mỗi tệp.',
+    'upload.limitHintSingle': 'Tối đa {maxSize} MB mỗi tệp.',
+    'upload.invalidType': 'Chỉ cho phép tệp định dạng {formats}',
+    'upload.exceedSize': 'Kích thước tệp không được vượt quá {maxSize}MB',
+    'upload.exceedCount': 'Chỉ có thể tải lên tối đa {maxCount} tệp',
+    'upload.requiredError': 'Vui lòng tải lên ít nhất một tệp',
     'prop.fieldLabelPlaceholder': 'Nhập tiêu đề trường',
     'prop.fieldHelpPlaceholder': 'Phụ đề hoặc mô tả',
     'prop.inputPlaceholder': 'Vui lòng nhập nội dung',
@@ -557,6 +605,14 @@ export const formRuntimeMultiMessages: Record<string, Record<string, string>> = 
     'profile.val.repIdTypeVal': 'NRIC (Công dân Singapore)'
   },
   ja: {
+    'upload.clickToUpload': 'タップしてアップロード',
+    'upload.formatHint': '対応形式：{formats}',
+    'upload.limitHint': '最大{maxCount}ファイル、1ファイルあたり最大{maxSize} MB。',
+    'upload.limitHintSingle': '1ファイルあたり最大{maxSize} MB。',
+    'upload.invalidType': '{formats}形式のファイルのみアップロードできます',
+    'upload.exceedSize': 'ファイルサイズは{maxSize}MB以下にしてください',
+    'upload.exceedCount': '最大{maxCount}件までアップロードできます',
+    'upload.requiredError': '少なくとも1つのファイルをアップロードしてください',
     'prop.fieldLabelPlaceholder': '項目名を入力',
     'prop.fieldHelpPlaceholder': '説明または補足文',
     'prop.inputPlaceholder': '内容を入力してください',
@@ -649,6 +705,14 @@ export const formRuntimeMultiMessages: Record<string, Record<string, string>> = 
     'profile.val.repIdTypeVal': 'NRIC（シンガポール市民）'
   },
   ko: {
+    'upload.clickToUpload': '탭하여 업로드',
+    'upload.formatHint': '지원 형식: {formats}',
+    'upload.limitHint': '최대 {maxCount}개 파일, 파일당 최대 {maxSize} MB.',
+    'upload.limitHintSingle': '파일당 최대 {maxSize} MB.',
+    'upload.invalidType': '{formats} 형식의 파일만 업로드할 수 있습니다',
+    'upload.exceedSize': '파일 크기는 {maxSize}MB를 초과할 수 없습니다',
+    'upload.exceedCount': '최대 {maxCount}개까지 업로드할 수 있습니다',
+    'upload.requiredError': '최소 하나의 파일을 업로드해 주세요',
     'prop.fieldLabelPlaceholder': '항목 제목 입력',
     'prop.fieldHelpPlaceholder': '설명 또는 보충 문구',
     'prop.inputPlaceholder': '내용을 입력하세요',
@@ -741,6 +805,14 @@ export const formRuntimeMultiMessages: Record<string, Record<string, string>> = 
     'profile.val.repIdTypeVal': 'NRIC (싱가포르 시민권자)'
   },
   hi: {
+    'upload.clickToUpload': 'अपलोड करने के लिए टैप करें',
+    'upload.formatHint': 'समर्थित प्रारूप: {formats}',
+    'upload.limitHint': 'अधिकतम {maxCount} फ़ाइलें, प्रति फ़ाइल अधिकतम {maxSize} MB।',
+    'upload.limitHintSingle': 'प्रति फ़ाइल अधिकतम {maxSize} MB।',
+    'upload.invalidType': 'केवल {formats} फ़ाइलों की अनुमति है',
+    'upload.exceedSize': 'फ़ाइल का आकार {maxSize}MB से अधिक नहीं हो सकता',
+    'upload.exceedCount': 'आप अधिकतम {maxCount} फ़ाइलें ही अपलोड कर सकते हैं',
+    'upload.requiredError': 'कृपया कम से कम एक फ़ाइल अपलोड करें',
     'prop.fieldLabelPlaceholder': 'फ़ील्ड शीर्षक दर्ज करें',
     'prop.fieldHelpPlaceholder': 'उपशीर्षक या विवरण',
     'prop.inputPlaceholder': 'कृपया सामग्री दर्ज करें',
@@ -833,6 +905,14 @@ export const formRuntimeMultiMessages: Record<string, Record<string, string>> = 
     'profile.val.repIdTypeVal': 'NRIC (सिंगापुर नागरिक)'
   },
   es: {
+    'upload.clickToUpload': 'Toca para subir',
+    'upload.formatHint': 'Formatos admitidos: {formats}',
+    'upload.limitHint': 'Hasta {maxCount} archivos, máx. {maxSize} MB por archivo.',
+    'upload.limitHintSingle': 'Máx. {maxSize} MB por archivo.',
+    'upload.invalidType': 'Solo se permiten archivos {formats}',
+    'upload.exceedSize': 'El tamaño del archivo no puede superar {maxSize}MB',
+    'upload.exceedCount': 'Puede subir un máximo de {maxCount} archivos',
+    'upload.requiredError': 'Por favor suba al menos un archivo',
     'prop.fieldLabelPlaceholder': 'Ingrese el título del campo',
     'prop.fieldHelpPlaceholder': 'Subtítulo o descripción',
     'prop.inputPlaceholder': 'Por favor ingrese el contenido',
@@ -925,6 +1005,14 @@ export const formRuntimeMultiMessages: Record<string, Record<string, string>> = 
     'profile.val.repIdTypeVal': 'NRIC (Ciudadano de Singapur)'
   },
   fr: {
+    'upload.clickToUpload': 'Appuyez pour importer',
+    'upload.formatHint': 'Formats pris en charge : {formats}',
+    'upload.limitHint': 'Jusqu’à {maxCount} fichiers, max. {maxSize} Mo par fichier.',
+    'upload.limitHintSingle': 'Max. {maxSize} Mo par fichier.',
+    'upload.invalidType': 'Seuls les fichiers {formats} sont autorisés',
+    'upload.exceedSize': 'La taille du fichier ne peut pas dépasser {maxSize} Mo',
+    'upload.exceedCount': 'Vous pouvez importer jusqu’à {maxCount} fichiers maximum',
+    'upload.requiredError': 'Veuillez importer au moins un fichier',
     'prop.fieldLabelPlaceholder': 'Entrez le titre du champ',
     'prop.fieldHelpPlaceholder': 'Sous-titre ou description',
     'prop.inputPlaceholder': 'Veuillez saisir le contenu',
@@ -1017,6 +1105,14 @@ export const formRuntimeMultiMessages: Record<string, Record<string, string>> = 
     'profile.val.repIdTypeVal': 'NRIC (Citoyen de Singapour)'
   },
   de: {
+    'upload.clickToUpload': 'Zum Hochladen tippen',
+    'upload.formatHint': 'Unterstützte Formate: {formats}',
+    'upload.limitHint': 'Bis zu {maxCount} Dateien, max. {maxSize} MB pro Datei.',
+    'upload.limitHintSingle': 'Max. {maxSize} MB pro Datei.',
+    'upload.invalidType': 'Nur {formats}-Dateien sind zulässig',
+    'upload.exceedSize': 'Dateigröße darf {maxSize} MB nicht überschreiten',
+    'upload.exceedCount': 'Sie können maximal {maxCount} Dateien hochladen',
+    'upload.requiredError': 'Bitte laden Sie mindestens eine Datei hoch',
     'prop.fieldLabelPlaceholder': 'Feldtitel eingeben',
     'prop.fieldHelpPlaceholder': 'Untertitel oder Beschreibung',
     'prop.inputPlaceholder': 'Bitte Inhalt eingeben',
@@ -1109,6 +1205,14 @@ export const formRuntimeMultiMessages: Record<string, Record<string, string>> = 
     'profile.val.repIdTypeVal': 'NRIC (Staatsbürger von Singapur)'
   },
   pt: {
+    'upload.clickToUpload': 'Toque para enviar',
+    'upload.formatHint': 'Formatos suportados: {formats}',
+    'upload.limitHint': 'Até {maxCount} arquivos, máx. {maxSize} MB por arquivo.',
+    'upload.limitHintSingle': 'Máx. {maxSize} MB por arquivo.',
+    'upload.invalidType': 'Apenas arquivos {formats} são permitidos',
+    'upload.exceedSize': 'O tamanho do arquivo não pode exceder {maxSize}MB',
+    'upload.exceedCount': 'Você pode enviar no máximo {maxCount} arquivos',
+    'upload.requiredError': 'Por favor, envie pelo menos um arquivo',
     'prop.fieldLabelPlaceholder': 'Insira o título do campo',
     'prop.fieldHelpPlaceholder': 'Subtítulo ou descrição',
     'prop.inputPlaceholder': 'Por favor, insira o conteúdo',
@@ -1201,6 +1305,12 @@ export const formRuntimeMultiMessages: Record<string, Record<string, string>> = 
     'profile.val.repIdTypeVal': 'NRIC (Cidadão de Singapura)'
   },
   ru: {
+    'upload.clickToUpload': 'Нажмите, чтобы загрузить PDF или изображение',
+    'upload.formatHint': 'Форматы {formats}, до {maxSize} МБ за файл, макс. {maxCount} файла(ов)',
+    'upload.invalidType': 'Разрешены только файлы {formats}',
+    'upload.exceedSize': 'Размер файла не может превышать {maxSize} МБ',
+    'upload.exceedCount': 'Можно загрузить не более {maxCount} файлов',
+    'upload.requiredError': 'Пожалуйста, загрузите хотя бы один файл',
     'prop.fieldLabelPlaceholder': 'Введите название поля',
     'prop.fieldHelpPlaceholder': 'Подзаголовок или описание',
     'prop.inputPlaceholder': 'Пожалуйста, введите содержимое',
