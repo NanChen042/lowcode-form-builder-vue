@@ -41,7 +41,7 @@
 
       <div>
         <div class="text-xs font-semibold text-slate-700 mb-1.5">
-          {{ t('modal.createForm.formTitle') }}
+          <span class="text-red-500 mr-0.5">*</span>{{ t('modal.createForm.formTitle') }}
         </div>
         <a-input
           ref="titleInputRef"
@@ -50,9 +50,12 @@
           :placeholder="computedTitlePlaceholder"
           allow-clear
           class="rounded h-9"
-          @input="nameError = false"
+          @input="nameError = false; nameErrorMsg = ''"
           @keydown.enter="handleConfirm"
         />
+        <p v-if="nameError && nameErrorMsg" class="text-[11.5px] text-red-500 mt-1 mb-0 leading-normal">
+          {{ nameErrorMsg }}
+        </p>
       </div>
 
       <p class="text-[11.5px] text-slate-400 m-0 leading-normal">
@@ -137,8 +140,18 @@ const modalVisible = computed({
 const selectedProfile = ref<ProfileType>('customer');
 const customTitle = ref('');
 const nameError = ref(false);
+const nameErrorMsg = ref('');
 const isSubmitting = ref(false);
 const titleInputRef = ref<any>(null);
+
+const RESERVED_DEFAULT_TITLES = new Set([
+  'SG_CSP_CUSTOMER_2025',
+  'SG_CSP_INDIVIDUAL_2025',
+  'SG_CSP_ENTITY_2025',
+  'SG_CSP_RA_CUSTOMER_2025',
+  'SG_CSP_RA_INDIVIDUAL_2025',
+  'SG_CSP_RA_ENTITY_2025'
+]);
 
 const profileOptions = computed(() => [
   { value: 'customer' as const, label: t('modal.createForm.customer'), icon: Building2 },
@@ -146,19 +159,8 @@ const profileOptions = computed(() => [
   { value: 'entity' as const, label: t('modal.createForm.entity'), icon: ShieldCheck }
 ]);
 
-const defaultTitleForProfile = computed(() => {
-  if (isRisk.value) {
-    if (selectedProfile.value === 'individual') return 'SG_CSP_RA_INDIVIDUAL_2025';
-    if (selectedProfile.value === 'entity') return 'SG_CSP_RA_ENTITY_2025';
-    return 'SG_CSP_RA_CUSTOMER_2025';
-  }
-  if (selectedProfile.value === 'individual') return 'SG_CSP_INDIVIDUAL_2025';
-  if (selectedProfile.value === 'entity') return 'SG_CSP_ENTITY_2025';
-  return 'SG_CSP_CUSTOMER_2025';
-});
-
 const computedTitlePlaceholder = computed(() => {
-  return t('modal.createForm.defaultPlaceholder', undefined, { title: defaultTitleForProfile.value });
+  return t('modal.createForm.titlePlaceholder');
 });
 
 watch(
@@ -167,6 +169,7 @@ watch(
     if (val) {
       customTitle.value = '';
       nameError.value = false;
+      nameErrorMsg.value = '';
       selectedProfile.value = store.lockedProfileType || store.preferredProfileType || store.meta.profileType || 'customer';
       nextTick(() => {
         titleInputRef.value?.focus();
@@ -205,7 +208,21 @@ function isCanvasDirty(): boolean {
 
 function handleConfirm() {
   if (isSubmitting.value) return;
+  const trimmed = customTitle.value.trim();
+  if (!trimmed) {
+    nameError.value = true;
+    nameErrorMsg.value = t('modal.createForm.titleRequired');
+    nextTick(() => titleInputRef.value?.focus());
+    return;
+  }
+  if (RESERVED_DEFAULT_TITLES.has(trimmed.toUpperCase())) {
+    nameError.value = true;
+    nameErrorMsg.value = t('modal.createForm.titleReserved');
+    nextTick(() => titleInputRef.value?.focus());
+    return;
+  }
   nameError.value = false;
+  nameErrorMsg.value = '';
   if (isCanvasDirty()) {
     confirmOverwriteVisible.value = true;
     return;

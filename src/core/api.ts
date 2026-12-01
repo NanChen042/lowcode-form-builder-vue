@@ -1,6 +1,7 @@
 import request from '@/utils/request';
 import type { FormSchema } from '@/types/schema';
 import { generateFormId } from '@/core/store';
+import { uploadTestDemoTemplate } from '@/templates/recommend';
 
 export interface ApiResponse<T = any> {
   code: number | string;
@@ -50,6 +51,17 @@ export const FormAPI = {
         success: false,
         data: { id: '', schema: null },
         message: '未指定表单ID'
+      };
+    }
+
+    if (id === 'upload_test_demo') {
+      return {
+        code: 200,
+        success: true,
+        data: {
+          id,
+          schema: JSON.parse(JSON.stringify(uploadTestDemoTemplate))
+        }
       };
     }
 

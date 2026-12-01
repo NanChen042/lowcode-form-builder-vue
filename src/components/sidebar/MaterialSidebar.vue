@@ -746,6 +746,7 @@ import SignatureElement from '@/components/canvas/elements/SignatureElement.vue'
 import AlertElement from '@/components/canvas/elements/AlertElement.vue';
 import PhoneElement from '@/components/canvas/elements/PhoneElement.vue';
 import EmailElement from '@/components/canvas/elements/EmailElement.vue';
+import UploadElement from '@/components/canvas/elements/UploadElement.vue';
 import {
   Component,
   LayoutTemplate,
@@ -1104,7 +1105,8 @@ const ghostComponentMap: Record<ComponentType, any> = {
   signature: SignatureElement,
   alert: AlertElement,
   phone: PhoneElement,
-  email: EmailElement
+  email: EmailElement,
+  upload: UploadElement
 };
 
 function getGhostComponent(type: ComponentType) {

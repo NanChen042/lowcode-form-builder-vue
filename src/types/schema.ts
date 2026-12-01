@@ -10,6 +10,7 @@ export type ComponentType =
   | 'date'
   | 'phone'
   | 'email'
+  | 'upload'
   | 'alert';
 
 export type FormLocale = 'zh' | 'en' | 'zh-Hant' | 'ms' | string;
@@ -67,6 +68,10 @@ export interface FormElement {
   showSignPrompt?: boolean;
   // 提示区块列表样式 (文本内容见 i18n.*.content，支持换行、- 列表、[文字](链接))
   listStyle?: 'circle' | 'number';
+  // 文件上传特有属性
+  acceptTypes?: ('pdf' | 'jpg' | 'jpeg' | 'png')[];
+  maxCount?: number;
+  maxSizeMB?: number;
   // 条件联动显示规则（支持单父或多父组合联动）
   linkage?: FieldLinkage;
   // 风险评估问题权重 (1-10，默认 1) 及所属分组 ID

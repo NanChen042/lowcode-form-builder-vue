@@ -44,7 +44,7 @@
         </div>
 
         <div class="flex items-center gap-2.5">
-          <a-button type="secondary" size="small" @click="schemaSidebarVisible = !schemaSidebarVisible">
+          <a-button v-if="canShowSchemaJson" type="secondary" size="small" @click="schemaSidebarVisible = !schemaSidebarVisible">
             <template #icon><Code class="h-3.5 w-3.5" /></template>
             {{ t('preview.schemaJson') }}
           </a-button>
@@ -128,9 +128,8 @@
                   </div>
                 </div>
 
-                <div v-if="isSubmitted" class="flex-1 min-h-0 overflow-y-auto flex flex-col items-center justify-center p-6 text-center animate-fade-in custom-scrollbar">
-
-                  <div v-if="isBilingual" class="w-full flex justify-end mb-4 -mt-2">
+                <div v-if="isSubmitted" class="flex-1 min-h-0 overflow-y-auto flex flex-col animate-fade-in custom-scrollbar">
+                  <div v-if="isBilingual" class="shrink-0 px-4 h-11 flex items-center justify-end">
                     <a-dropdown trigger="click" position="br">
                       <button
                         type="button"
@@ -160,42 +159,43 @@
                     </a-dropdown>
                   </div>
 
-
-                  <div class="relative flex items-center justify-center mb-4">
-                    <div class="w-14 h-14 rounded-full bg-gradient-to-tr from-emerald-500 to-teal-400 text-white flex items-center justify-center shadow-lg shadow-emerald-500/25">
-                      <CheckCircle class="w-8 h-8 text-white stroke-[2.2]" />
+                  <div class="flex-1 flex flex-col items-center justify-center px-6 py-8 pb-14 text-center select-none">
+                    <!-- 极简纯色对勾徽标（与移动端一致） -->
+                    <div class="w-14 h-14 rounded-full bg-[#07c160] text-white flex items-center justify-center mb-4 shrink-0 shadow-xs">
+                      <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="20 6 9 17 4 12" />
+                      </svg>
                     </div>
+
+                    <h3 class="text-[18px] font-bold text-slate-800 tracking-tight m-0 mb-1.5">
+                      {{ t('preview.submissionCompleted', activePreviewLocale) }}
+                    </h3>
+                    <p class="text-[13px] text-slate-400 mb-6 leading-relaxed max-w-[280px] mx-auto">
+                      {{ t('preview.submissionThanks', activePreviewLocale) }}
+                    </p>
+
+                    <!-- 极简凭证卡片（与移动端一致：时间 + 状态两行） -->
+                    <div class="w-full bg-slate-50/70 rounded-md border border-slate-200/90 p-4 text-[13px] space-y-3 text-left mb-6">
+                      <div class="flex justify-between items-center">
+                        <span class="text-slate-400 font-normal">{{ t('preview.submissionTime', activePreviewLocale) }}</span>
+                        <span class="text-slate-700 font-mono text-[13px]">{{ previewSubmissionTime }}</span>
+                      </div>
+                      <div class="flex justify-between items-center pt-3 border-t border-slate-200/60">
+                        <span class="text-slate-400 font-normal">{{ t('preview.status', activePreviewLocale) }}</span>
+                        <span class="text-emerald-600 font-medium text-[13px]">
+                          {{ t('preview.completed', activePreviewLocale) }}
+                        </span>
+                      </div>
+                    </div>
+
+                    <button
+                      type="button"
+                      class="w-full h-[42px] rounded-lg font-semibold text-[14px] cursor-pointer flex items-center justify-center active:scale-[0.99] transition-all bg-[#186df5] hover:bg-blue-600 text-white shadow-sm border-0"
+                      @click="resetForm"
+                    >
+                      {{ t('preview.refillFormPreview', activePreviewLocale) }}
+                    </button>
                   </div>
-
-                  <h3 class="text-base font-bold text-slate-800 m-0 mb-1">
-                    {{ t('preview.submissionCompleted', activePreviewLocale) }}
-                  </h3>
-                  <p class="text-[11.5px] text-slate-400 mb-5 leading-relaxed max-w-[260px]">
-                    {{ t('preview.submissionThanks', activePreviewLocale) }}
-                  </p>
-
-
-                  <div class="w-full bg-slate-50/80 rounded-xl p-3.5 mb-5 text-left border border-slate-200/80 space-y-2 text-xs">
-                    <div class="flex items-center justify-between">
-                      <span class="text-slate-400 text-[11px]">{{ t('preview.status', activePreviewLocale) }}</span>
-                      <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[11px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200/60">
-                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
-                        {{ t('preview.completed', activePreviewLocale) }}
-                      </span>
-                    </div>
-                    <div class="flex items-center justify-between">
-                      <span class="text-slate-400 text-[11px]">{{ t('preview.submissionNo', activePreviewLocale) }}</span>
-                      <span class="font-mono text-slate-700 font-medium text-[11px]">{{ previewSubmissionNo }}</span>
-                    </div>
-                    <div class="flex items-center justify-between">
-                      <span class="text-slate-400 text-[11px]">{{ t('preview.submissionTime', activePreviewLocale) }}</span>
-                      <span class="text-slate-600 font-mono text-[11px]">{{ previewSubmissionTime }}</span>
-                    </div>
-                  </div>
-
-                  <a-button type="primary" class="w-full h-9 rounded-lg text-xs" @click="resetForm">
-                    {{ t('preview.refillFormPreview', activePreviewLocale) }}
-                  </a-button>
                 </div>
 
                 <div v-else class="flex-1 flex flex-col min-h-0 overflow-hidden">
@@ -314,7 +314,7 @@
           </div>
         </section>
 
-        <SchemaSidebar :visible="schemaSidebarVisible" :schema="schema" @close="schemaSidebarVisible = false" />
+        <SchemaSidebar v-if="canShowSchemaJson" :visible="schemaSidebarVisible" :schema="schema" @close="schemaSidebarVisible = false" />
       </div>
 
       <footer class="flex h-14 shrink-0 items-center justify-between border-t border-[#f0f0f0] bg-[#fafafa] px-6 z-10">
@@ -394,6 +394,9 @@ function handleClose() {
 }
 
 const currentStep = ref(0);
+const canShowSchemaJson =
+  import.meta.env.DEV ||
+  (typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('debug') === '1');
 const schemaSidebarVisible = ref(false);
 const isSubmitted = ref(false);
 const formData = reactive<Record<string, any>>({});
@@ -634,6 +637,13 @@ function validateField(field: FormElement, loc = activePreviewLocale.value): str
       return null;
     }
     if (isRequired && !strVal) {
+      return getFieldValidationMessage(field, undefined, loc);
+    }
+    return null;
+  }
+
+  if (field.type === 'upload') {
+    if (isRequired && (!Array.isArray(rawVal) || rawVal.length === 0)) {
       return getFieldValidationMessage(field, undefined, loc);
     }
     return null;

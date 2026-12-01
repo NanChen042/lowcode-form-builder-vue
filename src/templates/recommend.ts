@@ -206,6 +206,7 @@ export const presetCustomerProfileFields: ProfileFieldItem[] = [
 
 export const presetIndividualProfileFields: ProfileFieldItem[] = [
   { label: '姓名', label_en: 'Name', value: '陈建国 (Alexander Tan)', skeletonWidth: '40%' },
+  { label: '曾用名(如有)', label_en: 'Former Name (if any)', value: '-', skeletonWidth: '25%' },
   { label: '国籍语言姓名', label_en: 'Native Name', value: '陈建国', skeletonWidth: '30%' },
   { label: '国籍', label_en: 'Nationality', value: '新加坡 / Singapore', skeletonWidth: '25%' },
   { label: '新加坡身份类型', label_en: 'Singapore Identity Status', value: '公民 / Citizen', skeletonWidth: '30%' },
@@ -3163,3 +3164,118 @@ export const riskEntityTemplate: FormSchema = createPresetRiskSchema({
     { id: 'cmp_4', key: 'radio_4', groupId: 'grp_risk_1', zh: '根据受监管交易商所进行的风险评估，客户/委托人是否符合高风险客户的特征？', en: 'Does the customer/client fit the profile of a higher-risk customer based on the risk assessment conducted by the regulated dealer?' }
   ]
 });
+
+export const uploadTestDemoTemplate: FormSchema = {
+  schemaVersion: '1.0.0',
+  meta: {
+    formId: 'upload_test_demo',
+    serialNo: 'upload_test_demo',
+    title: '文件上传全场景测试表单',
+    description: '覆盖单文件与多文件全部展示形态',
+    profileType: 'individual',
+    formType: 'kyc',
+    baseLocale: 'zh',
+    enabledLocales: ['zh', 'en'],
+    i18n: {
+      zh: { title: '文件上传全场景测试表单', description: '覆盖单文件与多文件全部展示形态' },
+      en: { title: 'File Upload Full Scenario Test', description: 'Covers single-file and multi-file upload modes' }
+    }
+  },
+  pages: [
+    {
+      id: 'page_upload_test_1',
+      pageType: 'form',
+      i18n: {
+        zh: { title: '文件上传测试', description: '请分别测试单文件与多文件上传效果' },
+        en: { title: 'File Upload Test', description: 'Test single-file and multi-file upload behaviors' }
+      },
+      fields: [
+        {
+          id: 'fld_upload_single_img',
+          type: 'upload',
+          key: 'single_image_upload',
+          required: true,
+          showLabel: true,
+          acceptTypes: ['jpg', 'jpeg', 'png'],
+          maxCount: 1,
+          maxSizeMB: 5,
+          i18n: {
+            zh: { label: '1. 单文件 · 仅图片（整图填充）', help: '上传后整张填充区域，点击查看大图，选 PDF 会被拦截' },
+            en: { label: '1. Single File · Image Only (Full Preview)', help: 'Fills the upload area after selecting an image; PDF rejected' }
+          }
+        },
+        {
+          id: 'fld_upload_single_pdf',
+          type: 'upload',
+          key: 'single_pdf_upload',
+          required: true,
+          showLabel: true,
+          acceptTypes: ['pdf'],
+          maxCount: 1,
+          maxSizeMB: 10,
+          i18n: {
+            zh: { label: '2. 单文件 · 仅 PDF（文件行形式）', help: '上传后展示单行 PDF 文件卡片，不显示底部继续添加条' },
+            en: { label: '2. Single File · PDF Only (File Row)', help: 'Displays a single PDF row without the add-more footer' }
+          }
+        },
+        {
+          id: 'fld_upload_single_mixed',
+          type: 'upload',
+          key: 'single_mixed_upload',
+          required: false,
+          showLabel: true,
+          acceptTypes: ['pdf', 'jpg', 'jpeg', 'png'],
+          maxCount: 1,
+          maxSizeMB: 10,
+          i18n: {
+            zh: { label: '3. 单文件 · PDF + 图片（自动切换形态）', help: '选图片时整图填充，删掉换选 PDF 时切为文件行' },
+            en: { label: '3. Single File · Mixed PDF & Image', help: 'Full image preview for images, file row for PDF' }
+          }
+        },
+        {
+          id: 'fld_upload_multi_img',
+          type: 'upload',
+          key: 'multi_image_upload',
+          required: true,
+          showLabel: true,
+          acceptTypes: ['jpg', 'jpeg', 'png'],
+          maxCount: 5,
+          maxSizeMB: 10,
+          i18n: {
+            zh: { label: '4. 多文件 · 仅图片（3 列照片墙）', help: '上传后以 3 列照片墙展示，末尾带纯白加号计数格' },
+            en: { label: '4. Multi-File · Images Only (Photo Wall)', help: 'Displays uploaded images in a 3-column photo grid' }
+          }
+        },
+        {
+          id: 'fld_upload_multi_default',
+          type: 'upload',
+          key: 'multi_mixed_upload',
+          required: true,
+          showLabel: true,
+          acceptTypes: ['pdf', 'jpg', 'jpeg', 'png'],
+          maxCount: 3,
+          maxSizeMB: 10,
+          i18n: {
+            zh: { label: '5. 多文件 · 混合上传（最多 3 个）', help: '测试同时上传 PDF 和图片时的细线列表、计数条及预览' },
+            en: { label: '5. Multi-File · Mixed PDF & Images (Max 3)', help: 'Tests mixed PDF & image list, counter bar, and click-to-preview' }
+          }
+        },
+        {
+          id: 'fld_upload_multi_custom',
+          type: 'upload',
+          key: 'multi_custom_upload',
+          required: false,
+          showLabel: true,
+          acceptTypes: ['pdf', 'jpg', 'jpeg', 'png'],
+          maxCount: 5,
+          maxSizeMB: 2,
+          i18n: {
+            zh: { label: '6. 多文件 · 自定义文案 + 2 MB 限制（最多 5 个）', placeholder: '点击上传证明材料', help: '测试自定义上传提示语、超 2 MB 拦截与满 5 个后隐藏添加条' },
+            en: { label: '6. Multi-File · Custom Prompt & 2 MB Limit (Max 5)', placeholder: 'Upload supporting documents', help: 'Tests custom upload prompt, >2 MB rejection, and 5-file cap' }
+          }
+        }
+      ]
+    }
+  ],
+  pageConnections: []
+};

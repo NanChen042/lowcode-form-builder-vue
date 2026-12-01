@@ -527,6 +527,9 @@ export const systemMessages: Record<Locale, Record<string, string>> = {
     'modal.createForm.confirmOverwriteBtn': '确定覆盖',
     'modal.createForm.createdSuccess': '表单画布创建成功',
     'modal.createForm.defaultPlaceholder': '留空默认为：{title}',
+    'modal.createForm.titlePlaceholder': '请输入表单名称',
+    'modal.createForm.titleRequired': '请输入表单名称',
+    'modal.createForm.titleReserved': '该名称与系统默认模板重名，请更换其他名称',
 
     // 预览与发布 (PreviewModal & PublishModal)
     'preview.preview': '预览',
@@ -682,6 +685,24 @@ export const systemMessages: Record<Locale, Record<string, string>> = {
     'comp.country': '国家/地区',
     'comp.nationality': '国籍选择',
     'comp.signature': '电子签名',
+    'comp.upload': '文件上传',
+    'prop.uploadAcceptTypes': '允许文件格式',
+    'prop.uploadTypePdf': 'PDF 文档',
+    'prop.uploadTypeImage': '图片',
+    'prop.uploadMode': '上传模式',
+    'prop.uploadModeSingle': '单文件',
+    'prop.uploadModeMultiple': '多文件',
+    'prop.uploadMaxCount': '最多上传数量',
+    'prop.uploadCountUnit': '个',
+    'prop.uploadMaxSize': '单文件大小上限',
+    'upload.clickToUpload': '点击上传',
+    'upload.formatHint': '支持 {formats} 格式',
+    'upload.limitHint': '最多上传{maxCount}个文件，单个文件不超过{maxSize} MB。',
+    'upload.limitHintSingle': '单个文件不超过{maxSize} MB。',
+    'upload.invalidType': '仅支持 {formats} 格式的文件',
+    'upload.exceedSize': '单个文件大小不能超过 {maxSize}MB',
+    'upload.exceedCount': '最多只能上传 {maxCount} 个文件',
+    'upload.requiredError': '请至少上传一个文件',
     'comp.alert': '提示说明',
 
     // 风险评估扩展文案 (Risk Assessment Ext)
@@ -1177,6 +1198,9 @@ export const systemMessages: Record<Locale, Record<string, string>> = {
     'modal.createForm.confirmOverwriteBtn': 'Confirm Overwrite',
     'modal.createForm.createdSuccess': 'Form canvas created successfully',
     'modal.createForm.defaultPlaceholder': 'Default: {title}',
+    'modal.createForm.titlePlaceholder': 'Please enter form title',
+    'modal.createForm.titleRequired': 'Please enter a form title',
+    'modal.createForm.titleReserved': 'This name conflicts with a system default template. Please use another name.',
 
     // 预览与发布 (PreviewModal & PublishModal)
     'preview.preview': 'Preview',
@@ -1332,6 +1356,24 @@ export const systemMessages: Record<Locale, Record<string, string>> = {
     'comp.country': 'Country / Region',
     'comp.nationality': 'Nationality',
     'comp.signature': 'Electronic Signature',
+    'comp.upload': 'File Upload',
+    'prop.uploadAcceptTypes': 'Allowed Formats',
+    'prop.uploadTypePdf': 'PDF Document',
+    'prop.uploadTypeImage': 'Images',
+    'prop.uploadMode': 'Upload Mode',
+    'prop.uploadModeSingle': 'Single',
+    'prop.uploadModeMultiple': 'Multiple',
+    'prop.uploadMaxCount': 'Max Files',
+    'prop.uploadCountUnit': 'files',
+    'prop.uploadMaxSize': 'Max Size per File',
+    'upload.clickToUpload': 'Tap to upload',
+    'upload.formatHint': 'Supported formats: {formats}',
+    'upload.limitHint': 'Up to {maxCount} files, max. {maxSize} MB per file.',
+    'upload.limitHintSingle': 'Max. {maxSize} MB per file.',
+    'upload.invalidType': 'Only {formats} files are allowed',
+    'upload.exceedSize': 'File size cannot exceed {maxSize}MB',
+    'upload.exceedCount': 'You can upload up to {maxCount} files',
+    'upload.requiredError': 'Please upload at least one file',
     'comp.alert': 'Alert / Notice',
 
     // 风险评估扩展文案 (Risk Assessment Ext)
@@ -2046,6 +2088,8 @@ export function getFieldDefaultErrorMessage(
       return resolveDefaultMsg('selectOne', current);
     case 'date':
       return resolveDefaultMsg('selectDate', current);
+    case 'upload':
+      return t('upload.requiredError', current);
     case 'input':
     case 'textarea':
     case 'phone':
