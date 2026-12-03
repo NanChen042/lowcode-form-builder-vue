@@ -280,20 +280,14 @@ export const componentRegistry: Record<ComponentType, ComponentMeta> = {
     icon: 'FileCheck',
     defaultData: () => ({
       i18n: {
-        zh: { label: '确认条款' },
-        en: { label: 'Agreement' }
+        zh: { label: '' },
+        en: { label: '' }
       },
       required: true,
       showLabel: false,
       showInPdf: false,
       options: [
-        {
-          value: 'agree_1',
-          i18n: {
-            zh: { label: '本人确认以上所提供的信息及文件真实、准确且完整。' },
-            en: { label: 'I confirm that all information and documents provided above are true, accurate, and complete.' }
-          }
-        }
+        { value: 'agree_1', i18n: { zh: { label: '' }, en: { label: '' } } }
       ]
     })
   }
