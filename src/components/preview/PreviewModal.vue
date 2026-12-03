@@ -648,6 +648,22 @@ function validateField(field: FormElement, loc = activePreviewLocale.value): str
     return null;
   }
 
+  if (field.type === 'agreement') {
+    if (isRequired) {
+      const options = field.options || [];
+      const checked = Array.isArray(rawVal)
+        ? rawVal.map(String)
+        : (strVal ? strVal.split(',').map(s => s.trim()).filter(Boolean) : []);
+      const allChecked = options.length > 0
+        ? options.every((opt, idx) => checked.includes(opt.value || String(idx)))
+        : checked.length > 0;
+      if (!allChecked) {
+        return getFieldValidationMessage(field, undefined, loc);
+      }
+    }
+    return null;
+  }
+
   if (field.type === 'signature') {
     let hasSigErr = false;
     if (field.declarationRequired && !formData[`${field.key}_declared`]) {

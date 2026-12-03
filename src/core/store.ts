@@ -1297,7 +1297,7 @@ export function buildSchema(): FormSchema {
         fieldCopy.i18n = unifiedFieldI18n;
 
         if (savedOptions && Array.isArray(savedOptions)) {
-          if (savedOptions.length > 0 || ['select', 'radio', 'checkbox', 'signature'].includes(fieldCopy.type)) {
+          if (savedOptions.length > 0 || ['select', 'radio', 'checkbox', 'signature', 'agreement'].includes(fieldCopy.type)) {
             fieldCopy.options = buildUnifiedOptions(savedOptions);
           }
         }

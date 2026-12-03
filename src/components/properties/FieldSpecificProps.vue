@@ -242,14 +242,14 @@
       <div class="flex items-center justify-between">
         <div class="flex items-center gap-1.5">
           <span class="text-[12px] font-semibold text-slate-700">
-            {{ element.type === 'signature' ? t('prop.clauseConfig') : t('prop.optionsConfig') }}
+            {{ isClauseElement ? t('prop.clauseConfig') : t('prop.optionsConfig') }}
           </span>
-          <a-tooltip :content="element.type === 'signature' ? t('prop.clauseConfigTip') : t('prop.optionsConfigTip')" position="top">
+          <a-tooltip :content="isClauseElement ? t('prop.clauseConfigTip') : t('prop.optionsConfigTip')" position="top">
             <HelpCircle class="h-3.5 w-3.5 text-slate-400 hover:text-[#1677ff] cursor-help transition-colors" />
           </a-tooltip>
         </div>
         <span class="text-[11px] text-slate-400">
-          {{ element.type === 'signature'
+          {{ isClauseElement
             ? (store.currentLocale === 'en'
               ? `${element.options?.length || 0} items`
               : `共 ${element.options?.length || 0} 条`)
@@ -259,6 +259,16 @@
       </div>
 
       <OptionsEditor :element="element" />
+
+      <div v-if="element.type === 'agreement'" class="flex items-center justify-between pt-2.5 border-t border-slate-100">
+        <div class="flex items-center gap-1.5">
+          <span class="text-[12px] font-medium text-slate-600">{{ t('prop.showInPdf') }}</span>
+          <a-tooltip :content="t('prop.showInPdfTip')" position="top">
+            <HelpCircle class="h-3.5 w-3.5 text-slate-400 hover:text-[#1677ff] cursor-help transition-colors" />
+          </a-tooltip>
+        </div>
+        <a-switch v-model="showAgreementInPdf" size="small" />
+      </div>
 
       <div v-if="canStackChoices" class="mt-2 flex items-center justify-between py-1 pl-1">
         <div class="flex items-center gap-1.5 shrink-0">
@@ -638,10 +648,22 @@ function handleAlertTextareaKeydown(e: KeyboardEvent) {
   }
 }
 
+const isClauseElement = computed(() => {
+  return props.element.type === 'signature' || props.element.type === 'agreement';
+});
+
 const hasOptionsConfig = computed(() => {
-  return ['select', 'radio', 'checkbox'].includes(
+  return ['select', 'radio', 'checkbox', 'agreement'].includes(
     props.element.type
   );
+});
+
+const showAgreementInPdf = computed<boolean>({
+  get: () => props.element.showInPdf === true,
+  set: (val: boolean) => {
+    props.element.showInPdf = Boolean(val);
+    markDirty();
+  }
 });
 
 const canStackChoices = computed(() => {

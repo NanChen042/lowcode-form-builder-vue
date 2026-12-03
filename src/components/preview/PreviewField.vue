@@ -308,6 +308,31 @@
         <a-image-preview v-model:visible="previewLightboxVisible" :src="previewLightboxUrl" />
       </div>
 
+      <div v-else-if="field.type === 'agreement'" class="w-full space-y-2" :data-error="Boolean(error) ? 'true' : undefined">
+        <label
+          v-for="(opt, idx) in (field.options || [])"
+          :key="opt.value || idx"
+          class="flex items-start gap-2.5 text-sm text-slate-700 cursor-pointer select-none group"
+          @click.prevent="toggleAgreementOption(opt.value || String(idx))"
+        >
+          <span
+            class="mt-0.5 flex items-center justify-center w-4 h-4 rounded border shrink-0 transition-all"
+            :class="isAgreementChecked(opt.value || String(idx))
+              ? 'border-[#1677ff] bg-[#1677ff] text-white shadow-xs'
+              : error
+                ? 'border-red-400 bg-white ring-2 ring-red-100'
+                : 'border-slate-300 bg-white group-hover:border-blue-400'"
+          >
+            <svg v-if="isAgreementChecked(opt.value || String(idx))" class="w-2.5 h-2.5 text-white stroke-[2.5]" viewBox="0 0 16 16" fill="none" stroke="currentColor">
+              <path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
+          <span class="flex-1 text-[13px] leading-5 text-slate-700 break-words whitespace-normal font-normal">
+            {{ getLocalizedOptionLabel(opt, previewLoc) }}
+          </span>
+        </label>
+      </div>
+
       <div v-else-if="field.type === 'signature'" class="w-full space-y-3">
         <div v-if="field.options && field.options.length" class="space-y-1.5">
           <div class="space-y-2">
@@ -880,5 +905,30 @@ function formatPreviewFileSize(bytes: number): string {
   if (bytes < 1024) return `${bytes} B`;
   if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
   return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+}
+
+function getAgreementCheckedValues(): string[] {
+  const val = props.formData[props.field.key];
+  if (Array.isArray(val)) return val.map(String);
+  return parseMultiValue(val);
+}
+
+function isAgreementChecked(optVal: string): boolean {
+  return getAgreementCheckedValues().includes(optVal);
+}
+
+function toggleAgreementOption(optVal: string) {
+  const current = new Set(getAgreementCheckedValues());
+  if (current.has(optVal)) {
+    current.delete(optVal);
+  } else {
+    current.add(optVal);
+  }
+  const next = Array.from(current);
+  props.formData[props.field.key] = next;
+  const total = (props.field.options || []).length;
+  if (!props.field.required || (total > 0 && next.length >= total)) {
+    emit("clear-error", props.field.key);
+  }
 }
 </script>

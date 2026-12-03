@@ -420,6 +420,8 @@ export const systemMessages: Record<Locale, Record<string, string>> = {
     'prop.optionsConfigTip': '设置列表的具体选项，选项名称用于展示给用户。',
     'prop.clauseConfig': '声明条款',
     'prop.clauseConfigTip': '配置要求用户阅读并确认的声明条款。',
+    'prop.showInPdf': '在 PDF 报告中展示',
+    'prop.showInPdfTip': '关闭时仅作为提交前必填确认，不会出现在导出的 PDF 报告中。',
     'prop.optionLayout': '排布方式',
     'options.deleteOption': '删除选项',
     'options.noticePlaceholder': '请输入提示或声明内容...',
@@ -685,6 +687,7 @@ export const systemMessages: Record<Locale, Record<string, string>> = {
     'comp.country': '国家/地区',
     'comp.nationality': '国籍选择',
     'comp.signature': '电子签名',
+    'comp.agreement': '确认条款',
     'comp.upload': '文件上传',
     'prop.uploadAcceptTypes': '允许文件格式',
     'prop.uploadTypePdf': 'PDF 文档',
@@ -1091,6 +1094,8 @@ export const systemMessages: Record<Locale, Record<string, string>> = {
     'prop.optionsConfigTip': 'Configure choices displayed to users.',
     'prop.clauseConfig': 'Declaration Clauses',
     'prop.clauseConfigTip': 'Configure legal declaration clauses for user acknowledgment.',
+    'prop.showInPdf': 'Show in PDF Report',
+    'prop.showInPdfTip': 'When off, required on form submission only and omitted from exported PDF reports.',
     'prop.optionLayout': 'Layout',
     'options.deleteOption': 'Delete Option',
     'options.noticePlaceholder': 'Enter notice or declaration text...',
@@ -1356,6 +1361,7 @@ export const systemMessages: Record<Locale, Record<string, string>> = {
     'comp.country': 'Country / Region',
     'comp.nationality': 'Nationality',
     'comp.signature': 'Electronic Signature',
+    'comp.agreement': 'Agreement',
     'comp.upload': 'File Upload',
     'prop.uploadAcceptTypes': 'Allowed Formats',
     'prop.uploadTypePdf': 'PDF Document',
@@ -2091,6 +2097,8 @@ export function getFieldDefaultErrorMessage(
       return resolveDefaultMsg('selectDate', current);
     case 'upload':
       return t('upload.requiredError', current);
+    case 'agreement':
+      return resolveDefaultMsg('declaration', current);
     case 'input':
     case 'textarea':
     case 'phone':
