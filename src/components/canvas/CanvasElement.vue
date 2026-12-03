@@ -66,6 +66,7 @@ import AlertElement from './elements/AlertElement.vue';
 import PhoneElement from './elements/PhoneElement.vue';
 import EmailElement from './elements/EmailElement.vue';
 import UploadElement from './elements/UploadElement.vue';
+import AgreementElement from './elements/AgreementElement.vue';
 
 const props = defineProps<{
   element: FormElement;
@@ -239,6 +240,8 @@ const renderComponent = computed(() => {
       return EmailElement;
     case 'upload':
       return UploadElement;
+    case 'agreement':
+      return AgreementElement;
     default:
       return InputElement;
   }

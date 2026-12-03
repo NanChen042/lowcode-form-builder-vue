@@ -12,7 +12,8 @@ import {
   Info,
   Smartphone,
   Mail,
-  Upload
+  Upload,
+  FileCheck
 } from '@lucide/vue';
 
 export interface ComponentMeta {
@@ -271,6 +272,30 @@ export const componentRegistry: Record<ComponentType, ComponentMeta> = {
       required: true,
       showLabel: true
     })
+  },
+  agreement: {
+    type: 'agreement',
+    i18n: { zh: { label: '确认条款' }, en: { label: 'Agreement' } },
+    category: 'business',
+    icon: 'FileCheck',
+    defaultData: () => ({
+      i18n: {
+        zh: { label: '确认条款' },
+        en: { label: 'Agreement' }
+      },
+      required: true,
+      showLabel: false,
+      showInPdf: false,
+      options: [
+        {
+          value: 'agree_1',
+          i18n: {
+            zh: { label: '本人确认以上所提供的信息及文件真实、准确且完整。' },
+            en: { label: 'I confirm that all information and documents provided above are true, accurate, and complete.' }
+          }
+        }
+      ]
+    })
   }
 };
 
@@ -287,7 +312,8 @@ export const componentIconMap: Record<string, any> = {
   Info,
   Smartphone,
   Mail,
-  Upload
+  Upload,
+  FileCheck
 };
 
 export function getComponentIcon(iconName: string) {

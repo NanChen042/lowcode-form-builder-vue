@@ -113,7 +113,7 @@
       <div v-if="!isRisk && selectedElement.options && selectedElement.options.length > 0" class="space-y-2 pt-3 border-t border-slate-100">
         <div class="flex items-center justify-between mb-0.5">
           <label class="text-[12px] font-medium text-slate-700">
-            {{ selectedElement.type === 'signature' ? t('trans.declarationOptionsTitle') : t('trans.optionsTitle') }}
+            {{ (selectedElement.type === 'signature' || selectedElement.type === 'agreement') ? t('trans.declarationOptionsTitle') : t('trans.optionsTitle') }}
           </label>
           <span class="text-[11px] font-mono text-slate-400">
             {{ selectedElement.options.length }} {{ t('common.optionsUnit') }}
@@ -128,7 +128,7 @@
           >
             <div class="flex items-center justify-between text-[11.5px] px-0.5">
               <span class="text-[12px] font-medium text-slate-700 break-words truncate flex-1 min-w-0 pr-2" :title="getOptionLabel(opt, primaryLocale)">
-                {{ getOptionLabel(opt, primaryLocale) || (selectedElement.type === 'signature' ? formatClauseLabel(optIdx + 1, primaryLocale) : formatOptionLabel(optIdx + 1, primaryLocale)) }}
+                {{ getOptionLabel(opt, primaryLocale) || ((selectedElement.type === 'signature' || selectedElement.type === 'agreement') ? formatClauseLabel(optIdx + 1, primaryLocale) : formatOptionLabel(optIdx + 1, primaryLocale)) }}
               </span>
               <span
                 v-if="isOptionTranslated(opt, store.activeTargetLocale, primaryLocale)"
@@ -145,7 +145,7 @@
 
             <a-textarea
               :model-value="getOptionLabel(opt, store.activeTargetLocale)"
-              :placeholder="(getOptionLabel(opt, primaryLocale) && (selectedElement.type === 'signature' ? !isDefaultClauseLabel(getOptionLabel(opt, primaryLocale)) : !isDefaultOptionLabel(getOptionLabel(opt, primaryLocale)))) ? getOptionLabel(opt, primaryLocale) : (selectedElement.type === 'signature' ? formatClauseLabel(optIdx + 1, store.activeTargetLocale) : formatOptionLabel(optIdx + 1, store.activeTargetLocale))"
+              :placeholder="(getOptionLabel(opt, primaryLocale) && ((selectedElement.type === 'signature' || selectedElement.type === 'agreement') ? !isDefaultClauseLabel(getOptionLabel(opt, primaryLocale)) : !isDefaultOptionLabel(getOptionLabel(opt, primaryLocale)))) ? getOptionLabel(opt, primaryLocale) : ((selectedElement.type === 'signature' || selectedElement.type === 'agreement') ? formatClauseLabel(optIdx + 1, store.activeTargetLocale) : formatOptionLabel(optIdx + 1, store.activeTargetLocale))"
               :auto-size="{ minRows: 1, maxRows: 6 }"
               size="small"
               allow-clear

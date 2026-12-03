@@ -16,7 +16,7 @@
             :auto-size="{ minRows: 2, maxRows: 8 }"
             size="small"
             allow-clear
-            :placeholder="props.element?.type === 'signature' ? t('options.declarationPlaceholder', getEffectiveFormLocale(), { index: idx + 1 }) : t('options.noticePlaceholder', getEffectiveFormLocale())"
+            :placeholder="isClauseType ? t('options.declarationPlaceholder', getEffectiveFormLocale(), { index: idx + 1 }) : t('options.noticePlaceholder', getEffectiveFormLocale())"
             class="w-full !rounded-md !text-[12px] custom-scrollbar"
             :class="{ 'prop-field-focused': isOptionFocused(idx) }"
             @focus="onFocus(idx)"
@@ -57,7 +57,7 @@
               :auto-size="{ minRows: 1, maxRows: 5 }"
               size="small"
               allow-clear
-              :placeholder="props.element.type === 'signature' ? t('options.declarationPlaceholder', getEffectiveFormLocale(), { index: idx + 1 }) : formatOptionLabel(idx + 1, getEffectiveFormLocale())"
+              :placeholder="isClauseType ? t('options.declarationPlaceholder', getEffectiveFormLocale(), { index: idx + 1 }) : formatOptionLabel(idx + 1, getEffectiveFormLocale())"
               class="flex-1 rounded-[4px] text-[12px]"
               :class="{ 'prop-field-focused': isOptionFocused(idx) }"
               @focus="onFocus(idx)"
@@ -227,6 +227,7 @@ const branchTypes = computed(() => [
   { type: 'country' as const, label: t('comp.country') },
   { type: 'nationality' as const, label: t('comp.nationality') },
   { type: 'signature' as const, label: t('comp.signature') },
+  { type: 'agreement' as const, label: t('comp.agreement') },
   { type: 'alert' as const, label: t('comp.alert') }
 ]);
 
@@ -236,12 +237,16 @@ const options = computed<FormElementOption[]>(() => {
   return props.element?.options || [];
 });
 
+const isClauseType = computed(() => {
+  return props.element?.type === 'signature' || props.element?.type === 'agreement';
+});
+
 const isDisplayOnly = computed(() => {
-  return props.element?.type === 'signature';
+  return isClauseType.value;
 });
 
 const addButtonLabel = computed(() => {
-  if (props.element?.type === 'signature') {
+  if (isClauseType.value) {
     return t('prop.addClauseItem');
   }
   return t('prop.addOption');
@@ -342,9 +347,9 @@ function addOption() {
     props.element.options = [];
   }
   const nextIdx = props.element.options.length + 1;
-  const isSignature = props.element.type === 'signature';
+  const prefix = props.element.type === 'signature' ? 'dec' : (props.element.type === 'agreement' ? 'agree' : 'option');
   props.element.options.push({
-    value: isSignature ? `dec_${nextIdx}_${Date.now().toString(36)}` : `option_${nextIdx}_${Date.now().toString(36)}`,
+    value: `${prefix}_${nextIdx}_${Date.now().toString(36)}`,
     i18n: {
       zh: { label: '' },
       en: { label: '' }
@@ -361,9 +366,9 @@ function addOptionAt(targetIndex: number) {
     props.element.options = [];
   }
   const nextIdx = props.element.options.length + 1;
-  const isSignature = props.element.type === 'signature';
+  const prefix = props.element.type === 'signature' ? 'dec' : (props.element.type === 'agreement' ? 'agree' : 'option');
   const newOpt = {
-    value: isSignature ? `dec_${nextIdx}_${Date.now().toString(36)}` : `option_${nextIdx}_${Date.now().toString(36)}`,
+    value: `${prefix}_${nextIdx}_${Date.now().toString(36)}`,
     i18n: {
       zh: { label: '' },
       en: { label: '' }
