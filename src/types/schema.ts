@@ -11,6 +11,7 @@ export type ComponentType =
   | 'phone'
   | 'email'
   | 'upload'
+  | 'agreement'
   | 'alert';
 
 export type FormLocale = 'zh' | 'en' | 'zh-Hant' | 'ms' | string;
@@ -39,6 +40,7 @@ export interface FormElement {
   type: ComponentType;
   key: string;
   required: boolean;
+  readonly?: boolean;
   showLabel?: boolean;
   helpPosition?: 'right' | 'bottom';
   defaultValue?: string;

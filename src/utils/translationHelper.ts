@@ -1,7 +1,7 @@
 import { computed } from 'vue';
 import { store, isRisk, primaryLocale, targetLocales, selectPage, selectElement, selectGroup, focusOnPage, resetCanvasView, highlightPropertyField } from '@/core/store';
 import { componentRegistry } from '@/registry/components';
-import { t, TRADITIONAL_LOCALE, getPageText, getGroupText, getFieldText, getOptionLabel } from '@/core/i18n';
+import { t, TRADITIONAL_LOCALE, getPageText, getGroupText, getFieldText, getOptionLabel, placeholderDisplayValue } from '@/core/i18n';
 
 export type TranslationFieldType =
   | 'page_title'
@@ -140,8 +140,8 @@ export function calculateTranslationStats(): TranslationStats {
 
     if (!hasAnyText) return;
 
-    // 若为副标题/帮助说明，且源基准语言并未配置该文案，则无需列入翻译指标考核与待办清单
-    if ((params.fieldType === 'field_help' || params.fieldType === 'page_desc') && !texts[baseLoc]) {
+    // 若为副标题/帮助说明/占位提示，且源基准语言并未配置自定义文案（空或仅系统默认占位），则无需列入翻译考核与待办清单
+    if ((params.fieldType === 'field_help' || params.fieldType === 'page_desc' || params.fieldType === 'field_placeholder') && !texts[baseLoc]) {
       return;
     }
 
@@ -269,7 +269,7 @@ export function calculateTranslationStats(): TranslationStats {
           componentType: element.type,
           fieldType: 'field_placeholder',
           fieldName: `${elLabel} · ${element.type === 'signature' ? t('trans.sigPromptLabel') : (element.type === 'date' && element.dateMode === 'range' ? t('trans.startDatePlaceholder') : t('trans.placeholder'))}`,
-          getTextByLocale: loc => getFieldText(element, 'placeholder', loc)
+          getTextByLocale: loc => placeholderDisplayValue(getFieldText(element, 'placeholder', loc))
         });
       }
 
@@ -284,7 +284,7 @@ export function calculateTranslationStats(): TranslationStats {
           componentType: element.type,
           fieldType: 'field_placeholder',
           fieldName: `${elLabel} · ${t('trans.endDatePlaceholder')}`,
-          getTextByLocale: loc => getFieldText(element, 'endPlaceholder', loc)
+          getTextByLocale: loc => placeholderDisplayValue(getFieldText(element, 'endPlaceholder', loc))
         });
       }
 
@@ -299,7 +299,7 @@ export function calculateTranslationStats(): TranslationStats {
           componentType: element.type,
           fieldType: 'field_placeholder',
           fieldName: `${elLabel} · ${t('trans.longTermOptionLabel')}`,
-          getTextByLocale: loc => getFieldText(element, 'longTermText', loc)
+          getTextByLocale: loc => placeholderDisplayValue(getFieldText(element, 'longTermText', loc))
         });
       }
 
@@ -314,7 +314,7 @@ export function calculateTranslationStats(): TranslationStats {
           componentType: element.type,
           fieldType: 'field_placeholder',
           fieldName: `${elLabel} · ${t('trans.signWatermarkLabel')}`,
-          getTextByLocale: loc => getFieldText(element, 'signPlaceholder', loc)
+          getTextByLocale: loc => placeholderDisplayValue(getFieldText(element, 'signPlaceholder', loc))
         });
       }
 

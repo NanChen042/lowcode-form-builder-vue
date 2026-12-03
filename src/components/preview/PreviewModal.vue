@@ -363,7 +363,6 @@ import SystemProfileView from '@/components/common/SystemProfileView.vue';
 import {
   Code,
   X,
-  CheckCircle,
   CloudUpload,
   Info,
   ChevronDown,
