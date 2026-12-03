@@ -1574,6 +1574,7 @@ function getDefaultPlaceholderSet(): Set<string> {
   if (defaultPlaceholderSet) return defaultPlaceholderSet;
   const set = new Set<string>([
     'Please enter', 'Please enter details', 'Please select a country', '请选择国家', '請選擇國家',
+    'Please select nationality', 'Please select a nationality', '请选择国籍', '請選擇國籍',
     'Please enter email', '请输入邮箱', '請輸入郵箱', '请输入电子邮箱',
     'Please sign in the designated area below', 'Please sign here', '请输入详细内容',
     '长期', '長期', '长期有效', '長期有效', 'Long-term', 'Permanent', 'long-term', 'permanent',

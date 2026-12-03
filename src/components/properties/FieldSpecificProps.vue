@@ -123,10 +123,10 @@
           @click="toggleUploadCategory('image')"
         >
           <div class="flex items-center gap-2 min-w-0">
-            <svg class="w-4 h-4 shrink-0 transition-colors" :class="isUploadImageEnabled ? 'text-[#1677ff]' : 'text-slate-400'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
-              <circle cx="8.5" cy="8.5" r="1.5"/>
-              <polyline points="21 15 16 10 5 21"/>
+            <svg class="w-4 h-4 shrink-0 transition-all" :class="isUploadImageEnabled ? '' : 'opacity-40 grayscale'" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+              <path d="M591.644444 28.444444L910.222222 350.776889v531.911111a112.184889 112.184889 0 0 1-111.502222 112.867556H225.28A112.184889 112.184889 0 0 1 113.777778 882.744889V141.312C113.777778 78.961778 163.669333 28.444444 225.28 28.444444h366.364444z" fill="#1677FF" />
+              <path d="M910.222222 350.776889h-201.443555c-61.553778 0-117.134222-56.206222-117.134223-118.499556V28.444444L910.222222 350.776889z" fill="#FFFFFF" fill-opacity=".4" />
+              <path d="M461.539556 647.850667l-53.475556-71.907556c-7.168-9.557333-18.602667-9.557333-25.713778 0l-98.816 132.551111c-7.054222 9.557333-2.844444 17.237333 9.500445 17.237334h452.152889c12.288 0 16.497778-7.68 9.272888-17.180445l-156.387555-207.644444c-7.168-9.500444-18.773333-9.500444-25.941333 0l-110.592 146.944zM345.315556 430.535111c0 23.324444 19.512889 42.097778 43.406222 42.097778a42.780444 42.780444 0 0 0 43.406222-42.097778c0-23.324444-19.456-42.097778-43.406222-42.097778a42.666667 42.666667 0 0 0-43.406222 42.097778z" fill="#FFFFFF" />
             </svg>
             <div class="flex items-baseline gap-1.5 min-w-0">
               <span class="text-xs font-medium" :class="isUploadImageEnabled ? 'text-slate-700' : 'text-slate-400'">{{ t('prop.uploadTypeImage') }}</span>
