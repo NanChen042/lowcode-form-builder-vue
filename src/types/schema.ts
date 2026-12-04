@@ -42,7 +42,6 @@ export interface FormElement {
   required: boolean;
   readonly?: boolean;
   showLabel?: boolean;
-  showInPdf?: boolean;
   helpPosition?: 'right' | 'bottom';
   defaultValue?: string;
   options?: FormElementOption[];

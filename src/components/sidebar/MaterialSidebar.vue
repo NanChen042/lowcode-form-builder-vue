@@ -1036,6 +1036,7 @@ onMounted(() => {
 
 onBeforeUnmount(() => {
   window.removeEventListener('keydown', handleKeydown);
+  stopDragOutsideTracking();
   if (basicSortable) {
     basicSortable.destroy();
     basicSortable = null;
@@ -1049,6 +1050,43 @@ onBeforeUnmount(() => {
     sidebarRiskGroupsSortable = null;
   }
 });
+
+let lastComponentDragEndAt = 0;
+
+/** 检测指针是否处于任意可投放的画布页面卡片内 */
+function isPointInEditableFrame(clientX: number, clientY: number): boolean {
+  const frames = document.querySelectorAll<HTMLElement>(
+    '.mobile-frame:not([data-page-type="system_profile"]):not([data-translation-frame="true"])'
+  );
+  for (const frame of frames) {
+    const rect = frame.getBoundingClientRect();
+    if (clientX >= rect.left && clientX <= rect.right && clientY >= rect.top && clientY <= rect.bottom) {
+      return true;
+    }
+  }
+  return false;
+}
+
+function handleDragPointerMove(e: PointerEvent | MouseEvent | TouchEvent) {
+  const point = 'touches' in e && e.touches.length ? e.touches[0] : (e as MouseEvent);
+  if (typeof point?.clientX !== 'number' || typeof point?.clientY !== 'number') return;
+  const inside = isPointInEditableFrame(point.clientX, point.clientY);
+  document.body.classList.toggle('drag-outside-canvas', !inside);
+}
+
+function startDragOutsideTracking() {
+  document.body.classList.add('drag-outside-canvas');
+  window.addEventListener('pointermove', handleDragPointerMove, { passive: true });
+  window.addEventListener('mousemove', handleDragPointerMove, { passive: true });
+  window.addEventListener('touchmove', handleDragPointerMove, { passive: true });
+}
+
+function stopDragOutsideTracking() {
+  document.body.classList.remove('drag-outside-canvas');
+  window.removeEventListener('pointermove', handleDragPointerMove);
+  window.removeEventListener('mousemove', handleDragPointerMove);
+  window.removeEventListener('touchmove', handleDragPointerMove);
+}
 
 function initDragSources() {
   const dragOptions: Sortable.Options = {
@@ -1064,10 +1102,12 @@ function initDragSources() {
     fallbackClass: 'drag-fallback',
     forceFallback: true,
     fallbackOnBody: true,
+    fallbackTolerance: 4,
     draggable: '.component-item',
     onStart(evt) {
       store.isDraggingComponent = true;
       document.body.classList.add('is-dragging-component');
+      startDragOutsideTracking();
       const type = evt.item?.getAttribute('data-type');
       if (type) {
         syncDragPlaceholderHeight(type);
@@ -1078,8 +1118,10 @@ function initDragSources() {
       }
     },
     onEnd(evt) {
+      lastComponentDragEndAt = Date.now();
       store.isDraggingComponent = false;
       document.body.classList.remove('is-dragging-component');
+      stopDragOutsideTracking();
       syncDragPlaceholderHeight(null);
 
       if (evt.clone && evt.clone.parentNode && evt.item) {
@@ -1211,6 +1253,7 @@ function getRiskGroupQuestionCount(groupId: string): number {
 }
 
 function handleComponentClick(type: ComponentType) {
+  if (store.isDraggingComponent || Date.now() - lastComponentDragEndAt < 300) return;
   const activePage = store.pages.find(p => p.id === store.activePageId) || store.pages[1] || store.pages[0];
   if (!activePage) return;
   addElement(type, activePage.id);

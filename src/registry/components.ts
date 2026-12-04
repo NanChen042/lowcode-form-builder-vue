@@ -285,7 +285,6 @@ export const componentRegistry: Record<ComponentType, ComponentMeta> = {
       },
       required: true,
       showLabel: false,
-      showInPdf: false,
       options: [
         { value: 'agree_1', i18n: { zh: { label: '' }, en: { label: '' } } }
       ]

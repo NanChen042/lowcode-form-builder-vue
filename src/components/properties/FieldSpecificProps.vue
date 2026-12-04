@@ -260,16 +260,6 @@
 
       <OptionsEditor :element="element" />
 
-      <div v-if="element.type === 'agreement'" class="flex items-center justify-between pt-2.5 border-t border-slate-100">
-        <div class="flex items-center gap-1.5">
-          <span class="text-[12px] font-medium text-slate-600">{{ t('prop.showInPdf') }}</span>
-          <a-tooltip :content="t('prop.showInPdfTip')" position="top">
-            <HelpCircle class="h-3.5 w-3.5 text-slate-400 hover:text-[#1677ff] cursor-help transition-colors" />
-          </a-tooltip>
-        </div>
-        <a-switch v-model="showAgreementInPdf" size="small" />
-      </div>
-
       <div v-if="canStackChoices" class="mt-2 flex items-center justify-between py-1 pl-1">
         <div class="flex items-center gap-1.5 shrink-0">
           <CornerDownRight class="w-3.5 h-3.5 text-slate-400 shrink-0" />
@@ -656,14 +646,6 @@ const hasOptionsConfig = computed(() => {
   return ['select', 'radio', 'checkbox', 'agreement'].includes(
     props.element.type
   );
-});
-
-const showAgreementInPdf = computed<boolean>({
-  get: () => props.element.showInPdf === true,
-  set: (val: boolean) => {
-    props.element.showInPdf = Boolean(val);
-    markDirty();
-  }
 });
 
 const canStackChoices = computed(() => {
