@@ -835,6 +835,9 @@ function syncRiskGroupSortables() {
         const itemEl = evt.item;
         const insertIdx = evt.newIndex ?? (props.page.groups?.length || 0);
         itemEl.remove();
+        if (!isDropInsideTarget(evt, riskGroupsContainerRef.value)) {
+          return;
+        }
         addQuestionGroup(undefined, insertIdx);
       },
       onUpdate(evt) {
@@ -922,6 +925,17 @@ function syncRiskGroupSortables() {
         const itemEl = evt.item;
         const currentGrpFields = [...getGroupFields(grpId)];
         const insertIdx = Math.min(evt.newIndex ?? currentGrpFields.length, currentGrpFields.length);
+
+        if (!isDropInsideTarget(evt, containerEl)) {
+          if (itemEl.classList.contains('component-item')) {
+            itemEl.remove();
+          } else if (evt.from) {
+            const refNode = evt.from.children[evt.oldIndex ?? evt.from.children.length] || null;
+            evt.from.insertBefore(itemEl, refNode);
+          }
+          return;
+        }
+
         itemEl.remove();
 
         if (itemEl.classList.contains('component-item')) {
@@ -1225,6 +1239,28 @@ function createGroupDragSvg(cardsContainer: HTMLElement, elements: FormElement[]
 
 let sortableInstance: Sortable | null = null;
 
+/** 判断拖拽松手时指针是否仍在目标页面卡片内，避免拖回侧边栏或画布空白区松手仍误插入 */
+function isDropInsideTarget(evt: Sortable.SortableEvent, containerEl: HTMLElement | null): boolean {
+  if (!containerEl) return false;
+  const orig = (evt as any).originalEvent as MouseEvent | PointerEvent | TouchEvent | undefined;
+  if (!orig) return true;
+  const point =
+    'changedTouches' in orig && orig.changedTouches?.length
+      ? orig.changedTouches[0]
+      : (orig as MouseEvent);
+  if (typeof point?.clientX !== 'number' || typeof point?.clientY !== 'number') {
+    return true;
+  }
+  const validZone = (containerEl.closest('.mobile-frame') as HTMLElement) || containerEl;
+  const rect = validZone.getBoundingClientRect();
+  return (
+    point.clientX >= rect.left &&
+    point.clientX <= rect.right &&
+    point.clientY >= rect.top &&
+    point.clientY <= rect.bottom
+  );
+}
+
 onMounted(() => {
   if (dropzoneRef.value && !isSystemProfile.value && !props.isTranslationFrame) {
     sortableInstance = new Sortable(dropzoneRef.value, {
@@ -1366,6 +1402,18 @@ onMounted(() => {
       onAdd(evt) {
         const itemEl = evt.item;
         const insertIdx = props.page.fields.length === 0 ? 0 : Math.min(evt.newIndex ?? props.page.fields.length, props.page.fields.length);
+
+        if (!isDropInsideTarget(evt, dropzoneRef.value)) {
+          cleanupTempGroupDom(evt.from);
+          if (itemEl.classList.contains('component-item')) {
+            itemEl.remove();
+          } else if (evt.from) {
+            const refNode = evt.from.children[evt.oldIndex ?? evt.from.children.length] || null;
+            evt.from.insertBefore(itemEl, refNode);
+          }
+          globalDraggingGroup = null;
+          return;
+        }
 
         cleanupTempGroupDom(evt.from);
         itemEl.remove();

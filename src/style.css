@@ -1209,6 +1209,11 @@ body.is-dragging-component .canvas-element .component-placeholder-text {
 
 
 
+body.drag-outside-canvas .canvas-dropzone .component-item.sortable-ghost,
+body.drag-outside-canvas .risk-group-dropzone .component-item.sortable-ghost {
+    display: none !important;
+}
+
 .canvas-dropzone .canvas-element-group.sortable-ghost {
     display: block;
     width: 100%;
